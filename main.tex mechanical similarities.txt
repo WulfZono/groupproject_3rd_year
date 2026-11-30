@@ -1,0 +1,89 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Topic 1: Mechanical similarities}
+\author{2991331l }
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The principles which govern coupled oscillators are not exclusive to mechanical systems. They can also be applied to electrical systems, Particularly, coupled RLC circuits. An RLC circuit consists of three fundamental components: a resistor, an inductor and a capacitor. When two or more RLC circuits are coupled, their electrical behaviour can be described by a system of second order differential equations that share the same underlying mathematical principles as mechanical coupled oscillators.
+
+This provides a useful example of how mathematical techniques developed in one physical setting can be applied to another.
+
+\section{Correspondence of mechanical and electrical systems}
+%insert manim stuff? mechanical system v eletrical diagram
+
+For a mechanical coupled oscillator system, Newton's second law gives the governing equation for motion.
+\begin{equation}
+    m\ddot{x}+d\dot{x}+kx=F(t)
+\end{equation}
+For coupled RLC circuits, Kirchhoff's voltage law gives us the governing equation:
+\begin{equation}
+    L\ddot{q}+k\dot{q}+\frac{1}{C}q = V(t)
+\end{equation}
+
+Comparing equations (1) and (2), we observe that they have identical mathematical structures.
+
+Their corrosponing physical quantities are:
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|r|}
+        \hline
+        \textbf{Mechanical System} & \textbf{Electrical System}\\
+        \hline
+        Mass, \emph{m} & Inductance, \emph{L} \\
+        Damping Coefficient, \emph{d}& Resistance, \emph{R}\\
+        Spring Constant, \emph{k}& Inverse of capacitance, $\frac{1}{C}$\\
+        Displacement, \emph{x}& Charge, \emph{q}\\
+        Velocity, $\dot{x}$& Current, $\dot{q}$\\
+        Applied force, $F(t)$& Applied voltage, $V(t)$\\
+        \hline
+    \end{tabular}
+    \caption{Correspondence between systems }
+    \label{tab:correspondence}
+\end{table}
+
+This correspondence demonstrates that the displacement of a mechanical oscillator and the charge in an electrical circuit can be described using equivalent mathematical models.
+
+
+\section{Explanation of coupling mechanism}
+In a mechanical coupled oscillator system, coupling occurs through connecting springs and masses. The motion of one mass consequently influences the motion of the other.
+
+An electrical equivalent can be constructed using two RLC circuits coupled through mutual inductance. By placing their inductors close together, their magnetic fields interact, allowing a changing current in one circuit to induce a voltage in the other
+
+Although the physical mechanism differ, both systems exhibits the same fundamental principle: the behaviour of one oscillator influences another through a coupling mechanism.
+
+
+\section{Normal mode and Eigenvalues}
+The mathematical similarities extend beyond individual oscillators to the systems of coupled oscillators. In matrix form an undamped, unforced mechanical system can be represented as:
+\begin{equation}
+    M\mathbf{\ddot{x}}+K\mathbf{x}=0
+\end{equation}
+Where $M$ is the mass matrix and $K$ is the stiffness matrix.
+
+Similarly, an idealised coupled electrical system cab be represented as:
+\begin{equation}
+    L\mathbf{\ddot{q}}+C^{-1}\mathbf{q}=0
+\end{equation}]
+where $L$ is the inductance matrix and $C^{-1}$ is the inverse capacitance matrix.
+
+Both systems can be analysed using the eigenvalue methods to determine their normal modes and corresponding natural frequencies. This demonstrates that the mathematical framework used to study mechanical coupled oscillators can also be applied to coupled electrical circuits.
+
+
+\section{Conclusion}
+The similarities between mechanical coupled oscillators and electrical RLC circuits demonstrate the wider applicability of the mathematical principles governing oscillatory systems. Despite their different physical components and coupling mechanisms, both systems can be described using equivalent differential equations and matrix representations. Consequently, concepts such as normal modes, eigenvalues and energy transfer can be investigated using a common mathematical framework.
+
+
+
+
+
+
+
+
+
+
+\end{document}
