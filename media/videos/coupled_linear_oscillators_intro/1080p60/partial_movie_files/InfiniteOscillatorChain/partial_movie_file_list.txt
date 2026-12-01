@@ -1,0 +1,13 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/73317771_618109744_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_128629537_252902064.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_1744907691_2978553545.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_3066648032_1249256483.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_2861899649_184271598.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_2340395550_625721525.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_3814820339_3163264445.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_500570459_3620995629.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_2994418132_695560640.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_3010834734_3370436212.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_622375009_1632477130.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/InfiniteOscillatorChain/3732821368_1839556103_2497811313.mp4'

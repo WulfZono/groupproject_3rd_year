@@ -1,0 +1,10 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/73317771_3056515105_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_501628480_3248799278.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_3145829186_1040550101.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_440956900_2687413915.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_3291327370_497276126.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_1982488240_1351367028.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_1636646501_3603771445.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_720584739_2830724607.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/1080p60/partial_movie_files/FirstSlide/3732821368_2704686740_4190937516.mp4'
