@@ -1,0 +1,198 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{svg}
+
+\title{Practical Examples of Normal Modes Analysis}
+\author{2963821X}
+\institute{University of Glasgow}
+\date{}
+
+\begin{document}
+
+% Title page
+\begin{frame}
+    \titlepage
+\end{frame}
+
+
+\begin{frame}{Introduction}
+    \emph{Normal modes analysis} has numerous practical
+    applications in physics and engineering:
+    \begin{itemize}
+        \item \textbf{Molecular vibrations:}
+        Identifying molecules through their characteristic
+        vibrational frequencies using infrared spectroscopy.
+
+        \item \textbf{Electrical circuits:}
+        Analysing natural oscillations and resonant frequencies
+        in coupled electrical circuits.
+
+        \item \textbf{Musical instruments:}
+        Understanding the fundamental frequencies and harmonics
+        that contribute to pitch and timbre.
+
+        \item \textbf{Structural vibrations:}
+        Predicting the natural frequencies of buildings and bridges
+        to avoid dangerous resonance caused by wind, traffic
+        or earthquakes.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Molecular vibrations}
+
+In practice, molecular vibrations can be modelled
+as coupled oscillators, where atoms are treated as masses and chemical bonds as springs.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{co2_model.png}
+    \caption{$\mathrm{CO}_2$ model}
+    \label{fig:placeholder}
+\end{figure}
+
+\end{frame}
+
+\begin{frame}{Characteristic frequency}
+Each normal mode represents a distinct pattern of motion associated with a natural frequency, known as its characteristic frequency.
+\begin{block}{Practical Significance}
+    Characteristic frequencies provide a molecular
+fingerprint, allowing substances to be identified
+through infrared spectroscopy.
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}{Normal Modes of $\mathrm{CO_2}$}
+
+    Carbon dioxide is a linear molecule with four
+    vibrational normal modes and three distinct
+    characteristic frequencies.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{modesofco2.png}
+    \caption{}
+    \label{fig:placeholder}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Degeneracy of Normal Modes}
+
+    Distinct normal modes may share the same characteristic
+    frequency despite representing different patterns of motion.
+    This phenomenon is known as \textbf{degeneracy}.
+
+    \begin{block}{Example: Carbon Dioxide ($\mathrm{CO_2}$)}
+        The two bending modes in the $xy$-plane and
+        $xz$-plane share the same characteristic frequency.
+        Therefore, $\mathrm{CO_2}$ has four vibrational
+        normal modes but only three distinct characteristic
+        frequencies.
+    \end{block}
+
+\end{frame}
+
+\begin{frame}{Characteristic Frequencies and Infrared Absorption}
+
+  Although molecular vibrations involve complicated
+    patterns of motion, whether methane absorbs infrared
+    radiation depends on whether the frequency of the
+    incident radiation matches a characteristic frequency
+    of its infrared-active normal modes.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.75\linewidth]{photon.png}
+        \caption{Enter Caption}
+        \label{fig:placeholder}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Normal Modes of Methane ($\mathrm{CH_4}$)}
+
+    Methane is a nonlinear molecule with a tetrahedral
+    structure. It has nine vibrational normal modes
+    but only four distinct characteristic frequencies
+    due to degeneracy.
+
+    \begin{center}
+        \small
+        \begin{tabular}{lccc}
+            \hline
+            Normal mode & Degeneracy & Wavenumber & Wavelength \\
+            & & ($\mathrm{cm}^{-1}$) & ($\mu\mathrm{m}$) \\
+            \hline
+            Symmetric stretching ($\nu_1$)  & 1 & 2917 & 3.43 \\
+            Symmetric bending ($\nu_2$)     & 2 & 1534 & 6.52 \\
+            Asymmetric stretching ($\nu_3$) & 3 & 3019 & 3.31 \\
+            Asymmetric bending ($\nu_4$)    & 3 & 1306 & 7.66 \\
+            \hline
+        \end{tabular}
+    \end{center}
+Methane has only two infrared-active fundamental
+frequencies, corresponding to asymmetric stretching
+($3.31\,\mu\mathrm{m}$) and asymmetric bending
+($7.66\,\mu\mathrm{m}$).
+
+\end{frame}
+
+\begin{frame}{Methane Detection in Gas Leakage}
+
+    Infrared methane detectors are widely used to detect
+    gas leakage in industrial environments and natural
+    gas pipelines.
+
+    \begin{center}
+        \includegraphics[width=\textwidth,
+        height=0.6\textheight,keepaspectratio]{methane_detector.png}
+    \end{center}
+
+    By measuring the reduction in infrared intensity
+    at $3.31\,\mu\mathrm{m}$, the methane concentration
+    can be estimated. An alarm is triggered when the
+    concentration exceeds a predefined safety threshold.
+
+\end{frame}
+
+
+\begin{frame}{Wavelength Selection for Infrared Methane Detection}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{$3.31\,\mu\mathrm{m}$}
+                \begin{itemize}
+                    \item Industrial gas leak detection.
+                    \item Portable methane detectors.
+                    \item Natural gas pipeline monitoring.
+                    \item Workplace safety monitoring.
+                \end{itemize}
+            \end{block}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{block}{$7.66\,\mu\mathrm{m}$}
+                \begin{itemize}
+                    \item Satellite atmospheric monitoring.
+                    \item Global methane concentration measurements.
+                    \item Thermal infrared remote sensing.
+                    \item Climate and greenhouse gas research.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}
+    \centering
+    \Huge Thank you!
+\end{frame}
+
+\end{document}

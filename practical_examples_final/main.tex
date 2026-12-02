@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[margin=1in]{geometry}
+\usepackage{svg}
+\usepackage{graphicx}
+\usepackage{float}
+\title{PRACTICAL EXAMPLES OF NORMAL MODES}
+\author{2963821X}
+\date{}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\emph{Normal modes} analysis has numerous practical applications in physics and engineering, including molecular vibrations, electrical circuits, musical instruments and structural vibrations in buildings and bridges.
+
+\section{Molecular Vibrations}
+Under the harmonic approximation, the molecular potential energy is approximated by a quadratic function near the equilibrium configuration. Consequently, the restoring forces are linear in the atomic displacements, allowing atoms to be modelled as masses and chemical bonds as effective springs. Molecular vibrations can therefore be studied within the mathematical framework of coupled oscillators, with their normal modes determined through eigenvalue analysis.
+\\
+
+Each normal mode represents a characteristic pattern of atomic motion. A \textit{characteristic frequency} is the natural frequency associated with a normal mode.
+\\
+
+For example, the normal modes of a carbon dioxide molecule ($\mathrm{CO}_2$) can be illustrated as in Figure 1.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{modesofco2.png}
+    \caption{Normal modes of $\mathrm{CO}_2$}
+    \label{fig:placeholder}
+\end{figure}
+\\
+
+\textit{Degeneracy} occurs when two or more linearly independent normal modes share the same characteristic frequency. Mathematically, this corresponds to multiple linearly independent eigenvectors associated with the same eigenvalue. $\mathrm{CO}_2$ has four independent vibrational normal modes but only three distinct characteristic frequencies, since bending can occur in two perpendicular planes.
+
+
+\section{Methane Detection}
+
+\emph{Methane Detection} is a practical application of normal mode analysis in molecular vibrations.
+Methane($\mathrm{CH}_4$) is a tetrahedral molecule with nine vibrational normal modes,
+which are grouped into four distinct \textit{characteristic frequencies}.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lcccc}
+        \hline
+        Normal mode & Degeneracy & Wavenumber ($\mathrm{cm}^{-1}$)
+        & Wavelength ($\mu\mathrm{m}$) & IR-active \\
+        \hline
+        Symmetric stretching  & 1 & 2917 & 3.43 & No  \\
+        Symmetric bending     & 2 & 1534 & 6.52 & No  \\
+        Asymmetric stretching & 3 & 3019 & 3.31 & Yes \\
+        Asymmetric bending    & 3 & 1306 & 7.66 & Yes \\
+        \hline
+    \end{tabular}
+    \caption{Normal modes of methane ($\mathrm{CH}_4$) and
+    their corresponding infrared wavelengths.}
+    \label{tab:methane}
+\end{table}
+
+
+Among these four types of vibrations, only the asymmetric stretching and asymmetric bending modes are infrared-active, since they produce
+a change in the electric dipole moment of the molecule.
+\\
+
+Although the vibrational motion of methane is complex, its fundamental infrared absorption frequencies are determined by the characteristic frequencies of its infrared-active normal modes.
+\\
+
+Unlike classical oscillators, molecular vibrational energy is 
+\emph{quantised}, meaning that only certain discrete energy levels 
+are allowed. Under the harmonic approximation, each normal mode 
+can be treated as an independent quantum harmonic oscillator 
+with energy levels
+\[
+    E_n = hf\left(n+\frac{1}{2}\right), 
+    \qquad n=0,1,2,\ldots,
+\]
+where $h$ is Planck's constant, $f$ is the characteristic 
+frequency of the normal mode, and $n$ is the vibrational 
+quantum number. The energy difference between two adjacent 
+vibrational energy levels is therefore
+\[
+    \Delta E = E_{n+1}-E_n = hf.
+\]
+
+An incident infrared photon carries energy
+\[
+    E_{\mathrm{photon}} = hf_{\mathrm{IR}},
+\]
+where $f_{\mathrm{IR}}$ is the frequency of the incident 
+infrared radiation. For a fundamental vibrational transition 
+to occur, the photon energy must match the energy difference 
+between adjacent vibrational energy levels, giving
+\[
+    hf_{\mathrm{IR}} = hf
+    \quad \Longrightarrow \quad
+    f_{\mathrm{IR}} = f.
+\]
+Provided that the corresponding normal mode is infrared-active, 
+the molecule can absorb the photon and undergo a vibrational 
+transition. This explains why the characteristic frequencies 
+of normal modes determine the fundamental infrared absorption 
+frequencies of methane under the harmonic approximation.
+\\
+
+When the frequency of the incident radiation matches the characteristic frequency of the
+asymmetric stretching mode, methane molecules absorb energy from
+the radiation. By measuring the reduction in infrared intensity,
+the presence and concentration of methane can be determined. In practice, infrared radiation near a wavelength of $3.31\,\mu$m
+is widely used for methane detection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{IR.png}
+    \caption{Methane detection}
+    \label{fig:placeholder}
+\end{figure}
+
+\noindent Although radiation near $7.66\,\mu$m can also be used, the
+$3.31\,\mu$m absorption band is often preferred in industrial
+applications due to its strong absorption and the availability
+of suitable optical equipment.
+\\
+
+Methane detection plays an important role in industrial safety. It is widely used to detect natural gas leaks in pipelines and storage facilities, preventing potential fires and explosions. In underground coal mines, methane detectors are used to continuously monitor methane concentrations and provide early warnings when dangerous levels are reached.
+
+\end{document}
