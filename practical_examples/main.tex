@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[margin=1in]{geometry}
+\usepackage{svg}
+\usepackage{graphicx}
+\usepackage{float}
+\title{PRACTICAL EXAMPLES OF NORMAL MODES}
+\author{2963821X}
+\date{}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\emph{Normal modes} analysis has numerous practical applications in physics and engineering, including molecular vibrations, electrical circuits, musical instruments and structural vibrations in buildings and bridges.
+
+\section{Molecular Vibrations}
+\textit{Molecular vibrations} can be modelled as a system of coupled oscillators, just like the mass–spring system. The atoms act as masses, while the chemical bonds provide restoring forces.
+\\
+
+The main difference is that molecular vibrations generally occur in three-dimensional space, and the restoring forces are derived from molecular potential energy rather than ideal springs.
+\\
+
+Each normal mode represents a characteristic pattern of atomic motion. A \textit{characteristic frequency} is the natural frequency associated with a normal mode.
+\\
+
+For example, the normal modes of a carbon dioxide molecule ($\mathrm{CO}_2$) can be illustrated as in Figure 1.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{modesofco2.png}
+    \caption{Normal modes of $\mathrm{CO}_2$}
+    \label{fig:placeholder}
+\end{figure}
+\\
+
+\textit{Degeneracy} occurs when two or more linearly independent normal modes share the same characteristic frequency. Mathematically, this corresponds to multiple linearly independent eigenvectors associated with the same eigenvalue. $\mathrm{CO}_2$ has four independent vibrational normal modes but only three distinct characteristic frequencies, since bending can occur in two perpendicular planes.
+
+
+\section{Methane Detection}
+
+\emph{Methane Detection} is a practical application of normal mode analysis in molecular vibrations.
+Methane($\mathrm{CH}_4$) is a tetrahedral molecule with nine vibrational normal modes,
+which are grouped into four distinct \textit{characteristic frequencies}.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lcccc}
+        \hline
+        Normal mode & Degeneracy & Wavenumber ($\mathrm{cm}^{-1}$)
+        & Wavelength ($\mu\mathrm{m}$) & IR-active \\
+        \hline
+        Symmetric stretching  & 1 & 2917 & 3.43 & No  \\
+        Symmetric bending     & 2 & 1534 & 6.52 & No  \\
+        Asymmetric stretching & 3 & 3019 & 3.31 & Yes \\
+        Asymmetric bending    & 3 & 1306 & 7.66 & Yes \\
+        \hline
+    \end{tabular}
+    \caption{Normal modes of methane ($\mathrm{CH}_4$) and
+    their corresponding infrared wavelengths.}
+    \label{tab:methane}
+\end{table}
+
+
+Among these four types of vibrations, only the asymmetric stretching and asymmetric bending modes are infrared-active, since they produce
+a change in the electric dipole moment of the molecule.
+\\
+
+Although the vibrational motion of methane is complex, its fundamental infrared absorption frequencies are determined by the characteristic frequencies of its infrared-active normal modes.
+\\
+
+When the frequency of the incident radiation matches the characteristic frequency of the
+asymmetric stretching mode, methane molecules absorb energy from
+the radiation. By measuring the reduction in infrared intensity,
+the presence and concentration of methane can be determined. In practice, infrared radiation near a wavelength of $3.31\,\mu$m
+is widely used for methane detection.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{IR.png}
+    \caption{Methane detection}
+    \label{fig:placeholder}
+\end{figure}
+
+\noindent Although radiation near $7.66\,\mu$m can also be used, the
+$3.31\,\mu$m absorption band is often preferred in industrial
+applications due to its strong absorption and the availability
+of suitable optical equipment.
+\\
+
+Methane detection plays an important role in industrial safety. It is widely used to detect natural gas leaks in pipelines and storage facilities, preventing potential fires and explosions. In underground coal mines, methane detectors are used to continuously monitor methane concentrations and provide early warnings when dangerous levels are reached.
+
+\section{Detection of Melamine in Milk(Unfinished)}
+
+Another practical application of normal mode analysis in molecular
+vibrations is the detection of melamine ($\mathrm{C}_3\mathrm{H}_6
+\mathrm{N}_6$) in milk. Melamine is a chemical compound that has been
+illegally added to milk to artificially increase its apparent
+protein content.
+\\
+
+\noindent Raman spectroscopy is a technique used to identify molecular normal mode frequencies by measuring the frequency shifts of scattered light. Since different molecules possess characteristic normal mode frequencies, their Raman spectra serve as molecular fingerprints, allowing scientists to identify substances and detect impurities. 
+\\
+
+\noindent Melamine possesses a characteristic Raman-active vibrational mode
+with a wavenumber of approximately $676\,\mathrm{cm}^{-1}$,
+corresponding to the breathing vibration of its triazine ring.
+
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.5\linewidth]{laser}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+By using Raman spectroscopy, scientists can measure the vibrational
+spectrum of a milk sample. The presence of this characteristic peak,
+together with other spectral features, can indicate melamine
+contamination.
+\\
+
+\end{document}
