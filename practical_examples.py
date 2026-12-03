@@ -6,7 +6,7 @@ from manim import *
 import numpy as np
 
 
-BACKGROUND = "#080808"
+BACKGROUND = "#020202"
 FOREGROUND = "#F3F6FF"
 MUTED = "#AAB6CC"
 RULE = "#47556B"

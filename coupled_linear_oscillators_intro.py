@@ -23,7 +23,7 @@ class FirstSlide(Scene):
         return VMobject().set_points_as_corners(points)
 
     def construct(self):
-        self.camera.background_color = "#020202"
+        self.camera.background_color = practical.BACKGROUND
 
         title = Text(
             "Coupled Linear oscillators",
@@ -39,7 +39,7 @@ class FirstSlide(Scene):
 
         names = Text(
             "Jose Antonio Zalles, Sophie Looker, Lauren Sinclair, Pengkang Xing, "
-            "Maddie Aitken, Marvin Omoruyi, Imogen Bergonzi-Gould, Nima Sanei, Kitty Service",
+            "Maddie Aitken, Imogen Bergonzi-Gould, Nima Sanei, Kitty Service",
             font="Segoe UI",
             font_size=24,
             color="#AAB6CC",)
@@ -117,7 +117,7 @@ class PresentationOutline(Scene):
     """Show the sections in the same order as the full presentation."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("Presentation outline")
         rows = VGroup()
         for index, (label, _) in enumerate(PRESENTATION_SECTIONS, start=1):
@@ -150,7 +150,7 @@ class InfiniteOscillatorChain(Scene):
         return VMobject().set_points_as_corners(points)
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title = Text("The Infinite Chain", font="Segoe UI", weight=SEMIBOLD,
                      font_size=42, color="#F3F6FF").to_edge(UP, buff=0.35)
         accent = Line(LEFT * 0.14, RIGHT * 0.14, color="#56D6C9", stroke_width=4)
@@ -280,7 +280,7 @@ class MechanicalElectricalCorrespondence(Scene):
     """Compare the equations and matching quantities in both systems."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title = Text("Mechanical and electrical oscillators", font="Segoe UI",
                      weight=SEMIBOLD, font_size=38, color="#F3F6FF")
         title.to_edge(UP, buff=0.35)
@@ -340,7 +340,7 @@ class MatrixEquationsAndNormalModes(Scene):
     """Show how both matrix systems lead to an eigenvalue problem."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title = Text("Matrix equations and normal modes", font="Segoe UI",
                      weight=SEMIBOLD, font_size=38, color="#F3F6FF")
         title.to_edge(UP, buff=0.35)
@@ -471,7 +471,7 @@ class CoupledRLCChain(Scene):
         return VGroup(wires, resistor, capacitor, inductor_group, loop_label)
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title = Text("A chain of coupled RLC circuits", font="Segoe UI",
                      weight=SEMIBOLD, font_size=38, color="#F3F6FF")
         title.to_edge(UP, buff=0.35)
@@ -533,7 +533,7 @@ class TodaLatticePotential(Scene):
     """Introduce the Toda interaction and recover the harmonic chain."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("The Toda lattice")
         hamiltonian = MathTex(
             r"H=",
@@ -610,7 +610,7 @@ class TodaLatticeEquations(Scene):
     """Show where the two exponential forces and the end terms come from."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("Toda lattice equations of motion")
         positions = [np.array([x, 1.30, 0]) for x in [-2.8, 0, 2.8]]
         particles = VGroup(*[
@@ -758,7 +758,7 @@ class TodaLatticeLaxPair(Scene):
     """Connect the finite open Toda chain to its conserved traces."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("The Lax pair and conserved quantities")
         variables = MathTex(
             r"s_j=e^{-r_j/2}\quad(1\le j<N),\qquad s_0=s_N=0",
@@ -840,13 +840,13 @@ class TodaLatticeLaxPair(Scene):
 
 
 class PhaseSpaceAndInvariantTori(Scene):
-    """Build an invariant torus from the phase circles of two normal modes."""
+    """Build a torus from two phase circles and compare two frequency ratios."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("Phase space and invariant tori")
         energy = MathTex(
-            r"H=E_1+E_2,\qquad E_i=\frac12(P_i^2+\omega_i^2Q_i^2)>0",
+            r"H=E_1+E_2,\qquad E_i=\frac12(P_i^2+\omega_i^2Q_i^2)>0,\quad i=1,2",
             font_size=35, color="#F3F6FF",
         ).move_to(UP * 2.49)
         time = ValueTracker(0)
@@ -884,83 +884,128 @@ class PhaseSpaceAndInvariantTori(Scene):
             markers.add(marker)
         phase_note = Text(
             "Each mode has a fixed energy and moves around its own phase circle.",
-            font="Segoe UI", font_size=24, color="#AAB6CC",
-        ).to_edge(DOWN, buff=0.54)
-
-        torus_center = np.array([-3.18, 0.15, 0])
-
-        def torus_point(theta_1, theta_2):
-            # Project the usual 3D picture of the two phase angles into the frame.
-            radius = 1.47 + 0.54 * np.cos(theta_2)
-            tilt = 0.54
-            return torus_center + np.array([
-                radius * np.cos(theta_1),
-                tilt * radius * np.sin(theta_1)
-                + np.sqrt(1 - tilt**2) * 0.54 * np.sin(theta_2),
-                0,
-            ])
-
-        mesh = VGroup()
-        angles = np.linspace(0, TAU, 10, endpoint=False)
-        for angle in angles:
-            mesh.add(
-                ParametricFunction(lambda u, v=angle: torus_point(u, v),
-                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
-                ParametricFunction(lambda v, u=angle: torus_point(u, v),
-                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
-            )
-        track = ParametricFunction(
-            lambda t: torus_point(t, np.sqrt(2) * t),
-            t_range=[0, 3 * TAU, 0.045], color="#56D6C9", stroke_width=2.8,
-        )
-        particle = Dot(track.get_start(), radius=0.085, color="#FFB86B").set_z_index(1)
-        sketch_label = Text(
-            "Projection of the two phase angles", font="Segoe UI",
-            font_size=21, color="#AAB6CC",
-        ).next_to(mesh, DOWN, buff=0.32)
-        torus = MathTex(
-            r"S^1\times S^1\cong \mathbb{T}^2", font_size=43, color="#56D6C9",
-        )
-        conserved = MathTex(
-            r"I_i=\frac{E_i}{\omega_i},\qquad \dot I_i=0",
-            font_size=35, color="#F3F6FF",
-        )
-        angles_eq = MathTex(
-            r"\theta_i(t)=\theta_i(0)+\omega_i t",
-            font_size=35, color="#F3F6FF",
-        )
-        example = MathTex(
-            r"\text{Shown: }\ \omega_2/\omega_1=\sqrt{2}",
-            font_size=28, color="#AAB6CC",
-        )
-        formulas = VGroup(torus, conserved, angles_eq, example)
-        formulas.arrange(DOWN, buff=0.30).move_to([2.39, 0.12, 0])
-        torus_note = Text(
-            "A rational frequency ratio gives a closed orbit. An irrational ratio gives dense winding.",
-            font="Segoe UI", font_size=22, color="#AAB6CC",
-        ).to_edge(DOWN, buff=0.54)
+            font="Segoe UI", font_size=23, color="#F3F6FF",
+        ).move_to(DOWN * 2.38)
+        phase_variables = VGroup(
+            MathTex(
+                r"Q_i:\ \text{modal displacement}\qquad P_i:\ \text{modal momentum}",
+                font_size=25, color="#AAB6CC",
+            ),
+            MathTex(
+                r"\omega_i:\ \text{angular frequency}\qquad E_i:\ \text{mode energy}"
+                r"\qquad H:\ \text{total energy}",
+                font_size=25, color="#AAB6CC",
+            ),
+        ).arrange(DOWN, buff=0.13).to_edge(DOWN, buff=0.35)
 
         self.play(FadeIn(title), Create(accent), Write(energy), run_time=1.0)
-        self.play(Create(diagrams), FadeIn(labels, markers), run_time=0.85)
-        self.play(time.animate.set_value(TAU), FadeIn(phase_note),
-                  rate_func=linear, run_time=2.6)
+        self.play(Create(diagrams), FadeIn(labels, markers, phase_variables), run_time=0.9)
+        self.play(time.animate.set_value(TAU), FadeIn(phase_note), rate_func=linear, run_time=2.6)
         self.wait(0.65)
         for marker in markers:
             marker.clear_updaters()
-        self.play(FadeOut(energy, diagrams, labels, markers, phase_note), run_time=0.55)
-        self.play(FadeIn(mesh, sketch_label), Write(torus), run_time=0.95)
-        self.play(Write(conserved), Write(angles_eq), FadeIn(example), run_time=1.1)
-        self.add(particle)
-        self.play(Create(track), MoveAlongPath(particle, track), rate_func=linear, run_time=3.5)
-        self.play(FadeIn(torus_note), run_time=0.6)
-        self.wait(2.0)
+        self.play(FadeOut(energy, diagrams, labels, markers, phase_note, phase_variables),
+                  run_time=0.55)
+        self.show_torus_comparison()
+
+    @staticmethod
+    def torus_point(theta_1, theta_2):
+        # Orthographic view of the torus parametrised by its two phase angles.
+        tilt = 0.54
+        tube_radius = 0.51
+        radius = 1.42 + tube_radius * np.cos(theta_2)
+        return np.array([
+            radius * np.cos(theta_1),
+            tilt * radius * np.sin(theta_1) + np.sqrt(1 - tilt**2) * tube_radius * np.sin(theta_2),
+            0,
+        ])
+
+    def show_torus_comparison(self):
+        formulas = MathTex(
+            r"S^1\times S^1\cong\mathbb{T}^2"
+            r"\qquad I_i=\frac{E_i}{\omega_i},\quad\dot I_i=0"
+            r"\qquad\theta_i(t)=\theta_i(0)+\omega_i t",
+            font_size=31, color="#F3F6FF",
+        ).move_to(UP * 2.47)
+        torus_variables = MathTex(
+            r"I_i:\ \text{action}\qquad"
+            r"\theta_i:\ \text{phase angle}\qquad t:\ \text{time}",
+            font_size=25, color="#AAB6CC",
+        ).next_to(formulas, DOWN, buff=0.18)
+
+        mesh = VGroup()
+        for angle in np.linspace(0, TAU, 10, endpoint=False):
+            mesh.add(
+                ParametricFunction(lambda u, v=angle: self.torus_point(u, v),
+                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
+                ParametricFunction(lambda v, u=angle: self.torus_point(u, v),
+                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
+            )
+
+        time = ValueTracker(0)
+        end_time = 2 * TAU  # Time measured in units of 1 / omega_1.
+        meshes = VGroup()
+        headers = VGroup()
+        starts = VGroup()
+        tracks = VGroup()
+        particles = VGroup()
+        outcomes = VGroup()
+        examples = [
+            (-3.22, "Rational", r"\frac{3}{2}", 1.5, "#56D6C9", "Returns to its starting point"),
+            (3.22, "Irrational", r"\sqrt{2}", np.sqrt(2), "#FFB86B", "Keeps winding without closing"),
+        ]
+        for x, name, ratio_tex, ratio, color, outcome in examples:
+            origin = np.array([x, -0.56, 0])
+            meshes.add(mesh.copy().shift(origin))
+            headers.add(MathTex(
+                rf"\text{{{name}}}\qquad\frac{{\omega_2}}{{\omega_1}}={ratio_tex}",
+                font_size=31, color=color,
+            ).move_to([x, 1.13, 0]))
+            path = ParametricFunction(
+                lambda t, c=origin, r=ratio: c + self.torus_point(t, r * t),
+                t_range=[0, end_time, end_time / 320], color=color, stroke_width=3,
+            )
+            start = path.get_start()
+            starts.add(Circle(radius=0.125, color="#F3F6FF", stroke_width=1.8)
+                       .move_to(start).set_z_index(2))
+            trace = path.copy().pointwise_become_partial(path, 0, 0)
+            trace.add_updater(
+                lambda mob, full_path=path: mob.pointwise_become_partial(
+                    full_path, 0, time.get_value() / end_time
+                )
+            )
+            tracks.add(trace)
+            particle = Dot(start, radius=0.077, color=color).set_z_index(3)
+            particle.add_updater(
+                lambda dot, c=origin, r=ratio: dot.move_to(
+                    c + self.torus_point(time.get_value(), r * time.get_value())
+                )
+            )
+            particles.add(particle)
+            outcomes.add(Text(outcome, font="Segoe UI", font_size=23, color=color)
+                            .move_to([x, -2.23, 0]))
+
+        clock_note = MathTex(
+            r"\text{Same elapsed time:}\quad t=\frac{4\pi}{\omega_1}"
+            r"\qquad\text{White rings mark the starting points.}",
+            font_size=25, color="#AAB6CC",
+        ).to_edge(DOWN, buff=0.48)
+
+        self.play(Write(formulas), FadeIn(torus_variables), run_time=1.15)
+        self.play(FadeIn(meshes, headers, starts), run_time=0.8)
+        self.add(tracks, particles)
+        self.play(time.animate.set_value(end_time), rate_func=linear, run_time=5.0)
+        tracks.clear_updaters()
+        particles.clear_updaters()
+        self.play(FadeIn(outcomes, clock_note), run_time=0.65)
+        self.wait(2.65)
 
 
 class PresentationConclusion(Scene):
     """Return to the links between the main topics and the practical example."""
 
     def construct(self):
-        self.camera.background_color = "#080808"
+        self.camera.background_color = practical.BACKGROUND
         title, accent = section_title("Conclusion")
         points = [
             ("Practical applications", "Molecular normal modes give characteristic absorption bands."),
@@ -975,15 +1020,43 @@ class PresentationConclusion(Scene):
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.09)
             for topic, detail in points
         ]).arrange(DOWN, aligned_edge=LEFT, buff=0.30).move_to(UP * 0.14)
-        thanks = Text("Thank you!", font="Segoe UI", weight=SEMIBOLD,
-                      font_size=43, color="#F3F6FF")
+        thanks, thanks_accent = section_title("Thank you!")
+        reference_heading = Text(
+            "Toda lattice references", font="Segoe UI", weight=SEMIBOLD,
+            font_size=27, color="#F3F6FF",
+        ).move_to(UP * 2.08)
+        sources = [
+            (
+                "Gerald Teschl. <i>The Toda Lattice.</i>",
+                ("University of Vienna.",),
+                "https://www.mat.univie.ac.at/~gerald/ftp/book-jac/toda.html",
+            ),
+            (
+                "Morikazu Toda (1989). <i>Theory of Nonlinear Lattices.</i>",
+                (
+                    "2nd ed., Springer, Berlin and Heidelberg.",
+                    "Springer Series in Solid-State Sciences, vol. 20.",
+                ),
+                "https://doi.org/10.1007/978-3-642-83219-2",
+            ),
+        ]
+        references = VGroup(*[
+            VGroup(
+                MarkupText(citation, font="Segoe UI", font_size=28, color="#F3F6FF"),
+                *(Text(detail, font="Segoe UI", font_size=22, color="#AAB6CC")
+                  for detail in details),
+                Text(url, font="Segoe UI", font_size=22, color="#56D6C9"),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.14)
+            for citation, details, url in sources
+        ]).arrange(DOWN, aligned_edge=LEFT, buff=0.54).move_to(DOWN * 0.40)
 
         self.play(FadeIn(title), Create(accent), run_time=0.8)
         self.play(LaggedStart(*(FadeIn(row, shift=UP * 0.1) for row in summary),
                               lag_ratio=0.25), run_time=2.0)
         self.wait(2.6)
-        self.play(FadeOut(title, accent, summary), FadeIn(thanks), run_time=0.8)
-        self.wait(1.8)
+        self.play(FadeOut(title, accent, summary),
+                  FadeIn(thanks, thanks_accent, reference_heading, references), run_time=0.8)
+        self.wait(6.0)
 
 
 def combine_presentation(scene_names, args):
