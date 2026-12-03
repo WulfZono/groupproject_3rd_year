@@ -53,16 +53,15 @@ def co2_diagram(positions, spring_bonds=False):
 
 
 class PracticalExamplesOverview(Scene):
-    """Introduce the four application areas from the Beamer deck."""
+    """Introduce three applications of normal mode analysis."""
 
     def construct(self):
         self.camera.background_color = BACKGROUND
         title = heading("Practical examples of normal mode analysis")
         applications = [
-            ("Molecular vibrations", "Identify molecules by their infrared absorption.", TEAL),
-            ("Electrical circuits", "Find the resonances of coupled circuits.", BLUE),
             ("Musical instruments", "Relate fundamentals and harmonics to pitch and timbre.", AMBER),
-            ("Structural vibrations", "Predict resonances in buildings and bridges.", FOREGROUND),
+            ("Electric circuits", "Find the resonances of coupled circuits.", BLUE),
+            ("Molecular vibrations", "Identify molecules by their infrared absorption.", TEAL),
         ]
         rows = VGroup()
         for label, description, color in applications:
@@ -71,7 +70,6 @@ class PracticalExamplesOverview(Scene):
             row = VGroup(name, summary).arrange(DOWN, aligned_edge=LEFT, buff=0.09)
             rows.add(row)
         rows.arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to(UP * 0.15)
-        
 
         self.play(FadeIn(title[0]), Create(title[1]), run_time=0.85)
         self.play(LaggedStart(*(FadeIn(row, shift=UP * 0.10) for row in rows), lag_ratio=0.24),
@@ -238,8 +236,9 @@ class InfraredAbsorption(Scene):
         VGroup(energy_levels, gap, photon_energy, match).arrange(
             DOWN, aligned_edge=LEFT, buff=0.36,
         ).move_to([2.92, 0.26, 0])
-        condition = caption(
-            "Absorption also requires the vibration to change the molecule's electric dipole moment.",
+        conclusion = caption(
+            "Fundamental absorption requires the infrared frequency to match the mode's "
+            "characteristic frequency.",
             22,
         ).to_edge(DOWN, buff=0.56)
 
@@ -251,7 +250,7 @@ class InfraredAbsorption(Scene):
         self.play(Write(match), GrowArrow(transition), run_time=1.0)
         self.play(population.animate.move_to(transition.get_end()), FadeOut(photon, photon_label),
                   run_time=0.7)
-        self.play(FadeIn(condition), run_time=0.65)
+        self.play(FadeIn(conclusion), run_time=0.65)
         self.wait(2.3)
 
 
@@ -326,7 +325,7 @@ class MethaneNormalModes(Scene):
 
 
 class MethaneGasDetection(Scene):
-    """Follow the detector signal and compare the two bands' applications."""
+    """Show how infrared absorption reveals a methane leak."""
 
     show_thank_you = True
 
@@ -342,41 +341,11 @@ class MethaneGasDetection(Scene):
         alarm = caption("An alarm sounds when the estimate crosses the set threshold.", 22)
         alarm.next_to(measurement, DOWN, buff=0.21)
 
-        selection = heading("Choosing a wavelength for methane detection")
-        cards = VGroup()
-        bands = [
-            (r"3.31", TEAL, "Industrial gas detection",
-             ("Portable detectors", "Pipeline and storage monitoring", "Workplace and mine safety")),
-            (r"7.66", AMBER, "Thermal infrared monitoring",
-             ("Satellite observations", "Atmospheric methane measurements", "Climate research")),
-        ]
-        for (band, color, label, uses), x in zip(bands, (-3.24, 3.24)):
-            card = RoundedRectangle(
-                width=5.92, height=3.64, corner_radius=0.16,
-                stroke_color=color, stroke_width=1.5, fill_color="#111827", fill_opacity=0.7,
-            ).move_to([x, 0.12, 0])
-            wavelength = MathTex(rf"{band}\,\mu\mathrm m", font_size=47, color=color)
-            use_heading = caption(label, 26, FOREGROUND)
-            details = VGroup(*(caption(use, 23) for use in uses)).arrange(DOWN, buff=0.18)
-            content = VGroup(wavelength, use_heading, details).arrange(DOWN, buff=0.30)
-            content.move_to(card)
-            cards.add(VGroup(card, content))
-        reason = caption(
-            "Strong absorption and available optical components make 3.31 μm useful for leak detectors.",
-            21,
-        ).to_edge(DOWN, buff=0.61)
-
         self.play(FadeIn(title[0]), Create(title[1]), run_time=0.8)
         self.play(FadeIn(detector, shift=UP * 0.12), run_time=0.9)
         self.play(FadeIn(measurement), FadeIn(alarm), run_time=0.8)
         self.wait(2.4)
-        self.play(FadeOut(title, detector, measurement, alarm), run_time=0.5)
-        self.play(FadeIn(selection[0]), Create(selection[1]), run_time=0.7)
-        self.play(LaggedStart(*(FadeIn(card, shift=UP * 0.10) for card in cards), lag_ratio=0.3),
-                  run_time=1.15)
-        self.play(FadeIn(reason), run_time=0.55)
-        self.wait(2.5)
         if self.show_thank_you:
             thanks = caption("Thank you!", 49, FOREGROUND)
-            self.play(FadeOut(selection, cards, reason), FadeIn(thanks), run_time=0.7)
+            self.play(FadeOut(title, detector, measurement, alarm), FadeIn(thanks), run_time=0.7)
             self.wait(1.2)
