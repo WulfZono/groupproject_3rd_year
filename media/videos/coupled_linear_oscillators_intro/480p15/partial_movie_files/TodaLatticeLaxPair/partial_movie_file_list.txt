@@ -1,0 +1,13 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2589197189_3910040555_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_3649902910_2106444995.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_578688232_2429061200.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_3055429338_1641662543.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_2217825475_2749512926.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_2731180972_3461922996.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_462285203_2356318943.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_2160645082_371442472.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_3320215945_2539791599.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_2015396219_697675151.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_1079779439_88472937.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticeLaxPair/2876060872_3423429278_2361607179.mp4'

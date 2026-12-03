@@ -1,0 +1,11 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2589197189_305823078_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_3469972639_2449113506.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_1917517889_1860875147.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_4025595360_3994521875.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_1037412802_701281761.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_2590237782_2325852478.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_1344256820_108331594.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_2751725065_4226094381.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_3012038473_1780784849.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MolecularVibrations/2876060872_3277005625_1782190466.mp4'

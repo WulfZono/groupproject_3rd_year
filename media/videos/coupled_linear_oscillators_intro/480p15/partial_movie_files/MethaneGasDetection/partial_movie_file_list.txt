@@ -1,0 +1,10 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2589197189_1818180917_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_2258221002_1759985845.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_3363039954_4294091195.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_183876407_1674818735.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_2313115208_2873729818.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_1149274674_1666280314.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_1396885172_1973424232.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_1566432382_2422628871.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MethaneGasDetection/2876060872_2164560990_1445432157.mp4'

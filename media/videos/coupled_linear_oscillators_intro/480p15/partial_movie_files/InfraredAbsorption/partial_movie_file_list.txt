@@ -1,0 +1,9 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2589197189_3863546862_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_3188672836_2423990516.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_4145449860_2628055336.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_4142543342_1470019344.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_3793046755_4090188963.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_1897534324_3604523173.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_3679770145_274047507.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/InfraredAbsorption/2876060872_264272810_648264051.mp4'

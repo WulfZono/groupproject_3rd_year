@@ -1,0 +1,12 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2589197189_1145386892_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_392281032_2528102613.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_1917517889_1981694377.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_795226520_3834448723.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_1589760324_3528828637.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_2253717306_698476686.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_51358679_418759037.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_4090605074_4084814229.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_2970214401_4261781198.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_3217768299_2264125654.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/TodaLatticePotential/2876060872_2164560990_3828988664.mp4'

@@ -1,0 +1,81 @@
+\documentclass[a4paper,11pt]{article} %you can also try the class amsart
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{graphicx,hyperref}
+\usepackage{float}
+
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exa}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+
+\title{Toda Lattice}
+\author{3001452s }
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+The harmonic chain is a fundamental model of coupled oscillators in which neighbouring masses interact through Hooke's law. The potential energy of the system is
+
+\begin{equation*}
+    U=\frac{1}{2}\kappa(q_{j+1}-q_j)^2
+\end{equation*}
+
+which leads to linear equations of motion. Because the system is linear, its behaviour can be decomposed into independent normal modes, making it easier to analyse.
+To model more realistic interactions, the Toda lattice replaces this quadratic potential with the exponential interaction
+
+\begin{equation*}
+    \phi(r)=\frac{a}{b}e^{-br}+ar
+\end{equation*}
+
+This produces a nonlinear system, meaning that the restoring force is no longer proportional to displacement. As a result, the normal modes can interact with one another and the dynamics become much more complicated than those of the harmonic chain.
+Despite this added complexity, the Toda lattice remains closely related to Hooke's law. Expanding the exponential using a Taylor series gives
+
+\begin{equation*}
+  e^{-br}=1-br+\frac{b^2r^2}{2}+\cdots  
+\end{equation*}
+
+Substituting this into the Toda potential yields
+
+\begin{equation*}
+    \phi(r)\approx c+\frac{ab}{2}r^2
+\end{equation*}
+
+which has exactly the same form as the Hookean potential $\frac{1}{2}kr^2$, with $k=ab$. Therefore, the harmonic chain can be viewed as the small-amplitude approximation of the Toda lattice.
+
+\
+
+What makes the Toda lattice particularly remarkable is that it is an integrable system. For a Hamiltonian system with $N$ degrees of freedom, integrability means that there exists $N$ independent conserved quantities whose values remain unchanged throughout the motion. Conserved quantities restrict the possible trajectories of the system, and having sufficiently many of them allows the dynamics to be determined exactly. While most nonlinear systems are difficult to solve and may exhibit chaotic behaviour, integrable systems retain a high degree of mathematical order.
+
+\
+
+The integrability of the Toda lattice is revealed through a Lax pair, consisting of two matrices $L$ and $M$ which satisfy
+
+\begin{equation*}
+    \dot L=[L,M]=LM-ML
+\end{equation*}
+
+The importance of the Lax pair is that it converts a nonlinear problem into a matrix evolution problem. Rather than solving the equations of motion directly, we can study how the matrix $L$ changes over time.
+
+\
+
+A key consequence of the Lax equation is that the eigenvalues of $L$ are preserved during the evolution of the lattice. Since the eigenvalues do not change, any quantity constructed from them is also conserved. In particular,
+
+\begin{equation*}
+    Q_j=\frac{1}{j}\operatorname{tr}(L^j)
+\end{equation*}
+
+remains constant in time. These conserved quantities are precisely what establish the integrability of the Toda lattice and explain why an apparently complicated nonlinear system can still be solved exactly. In this way, the Lax pair serves as the mathematical mechanism that reveals and generates the conserved quantities underlying the Toda lattice.
+
+\
+
+\hyperlink{https://www.youtube.com/watch?v=w-oDnvbV8mY}{soliton wave}
+
+\end{document}

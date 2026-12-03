@@ -1,0 +1,238 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in, top=0.5in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{subcaption}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Coupled Linear Oscillators:\\
+From the Harmonic Chain to the Toda Lattice}
+\author{3135654Z}
+\date{November 30th, 2026}
+
+\begin{document}
+
+\maketitle
+
+
+
+\section{Introduction}
+The study of coupled oscillators provides a fundamental framework for understanding the behaviour of interacting dynamical systems. Beginning with the familiar single spring-mass system, 
+whose motion is governed by Hooke's law, we can extend this model by connecting multiple oscillators through their nearest neighbours.
+This leads naturally to the infinite chain, a system that provides a simple yet powerful description of wave propagation in one-dimensional lattices.
+We then consider a finite chain of $N$ oscillators with fixed endpoints. The introduction of boundary conditions restricts the admissible wave numbers to a discrete set, resulting in precisely $N$ distinct normal modes and their corresponding frequencies. 
+We further establish an equivalent matrix formulation, demonstrating that the squared normal frequencies and the mode shapes arise as the eigenvalues and eigenvectors of a real symmetric matrix.
+Finally, we move beyond the harmonic approximation by considering the Toda lattice, a particularly interesting nonlinear system . 
+We examine how the harmonic chain emerges as a small-displacement approximation of this potential and briefly explore the remarkable integrability of the Toda lattice through its Lax representation.
+
+We begin with a discussion of the single spring mass system as pictured in (Figure \ref{fig:systems}(a)) .
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{finite_chain.png}
+        \caption{Single spring-mass system}
+        \label{fig:single}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{infinite_chain.png}
+        \caption{Infinite chain of coupled oscillators}
+        \label{fig:infinite}
+    \end{subfigure}
+
+    \caption{Spring--mass systems}
+    \label{fig:systems}
+\end{figure}
+
+with $m$ and $q$ are the mass and position from equilibrium respectively. To model its motion we use Hooke's law so that the potiential energy is,
+$$U(q) = \dfrac{1}{2}kq^2.$$
+Then the following is easily acquired by the E-L equation
+$$q(t) = c_1\sin(\omega t), + c_2 \cos(\omega t) $$
+where $\omega^2 = \frac{k}{m}$. We can now understand what is affected by coupling an infinite amount of the springs, end to end, together (Figure \ref{fig:systems}(b)).  Consider identical particles of
+mass $m$, seperated by an equilibrium distance $a$, and coupling constant $\kappa$. Let $q_j(t)$ denote the displacement of the $j$-th particle. Our potential is,
+$$U(q_j) = \dfrac{1}{2}\kappa(q_{j+1} - q_{j})^2 .$$
+Continuing we apply the E-L equation to acquire our equation of motion,
+$$\ddot{q}_j = \frac{\kappa}{m}(q_{j+1} - 2 q_{j} + q_{j-1}) .$$ 
+We make the following anzatz
+$$q_j(t) = A e^{i(kaj - \omega t)}$$
+Which when substiuted, into the equation of motion, gives us the \textit{dispersion relation}\footnote{On the interval $[0,2\pi)$ we may ignore the absolute value of sine. 
+Making $ka \in [0,2\pi)$ we get this so we chose it. Though we really could choose any region in $X = \left\{\left[4n\pi,2(2n+1)\pi\right) : n \in \mathbb{N}\right\}$} and the normal mode solution,
+\begin{equation} 
+    \omega(k) = 2\sqrt{\dfrac{\kappa}{m}}\sin\left(\dfrac{ka}{2}\right) \in [0,2],
+\end{equation}
+\begin{equation}
+    q_{j} = A\sin(kaj + \psi)\cos(\omega(k)t) \qquad k \in \mathbb{R}, \psi,ka \in [0,2\pi).
+\end{equation}
+We call $k$ the \textit{wave number}. The dispersion relation gives us an interesting property. When we go across the chain we have regions which do not have the same frequency\footnote{A dispersion!}. Thankfully, normal modes 
+provides a way of assigning these regions to a parameter. The significance of normal modes lies in the linearity of the equations of motion, which allows arbitrary solutions to be decomposed into superpositions of independent normal modes.
+Consequently, the dynamics of linear coupled oscillators can be understood by stuyding both of these.
+
+
+\section{The Finite Harmonic Chain}
+
+We want to focus on the case where two walls are put at the ends of a chain with $N$ masses connected with springs. 
+This can be represented using the boundary conditions $q_{0} = 0, q_{N+1} = 0$. Substituting the first boundary condition into (2) we get $\psi = l\pi,\: l \in \mathbb{N}$. We choose $\psi = 0$ and see why immediately.
+Continuing with the second boundary condition we get
+$$\sin(ka(N+1) + 0) = 0 \implies k_l = \dfrac{l\pi}{a(N+1)}, \: l = 1,\dots,N.$$ 
+
+
+\subsection{Normal Modes and Normal Frequencies}
+Normal modes are characteristed by their frequency and mode shape which are linearly independent of one another. The wave numbers were just shown to be distinct. To show indepedence, we also have the orthogonality relation
+$$\sum_{j=1}^N\sin\left(\dfrac{jl\pi}{N+1}\right)\sin\left(\dfrac{js\pi}{N+1}\right) = \dfrac{N+1}{2}\delta_{ls}.$$
+Thus they must be the normal modes to this system. To determine our normal frequencies we simply substitute the allowed wave numbers into (1),
+$$\omega_l = 2\sqrt{\dfrac{\kappa}{m}}\sin\left(\dfrac{l\pi}{2(N+1)}\right).$$
+The sine function is strictly increasing in the relevant interval, since 
+$$0 < \dfrac{l\pi}{2(N+1)} < \dfrac{\pi}{2}$$
+so we are also sure that the normal frequencies are distinct.
+\subsection{Explicit examples}
+
+\textbf{Two oscillators:}
+
+For a chain consisting of two oscillators, the allowed wave numbers are
+$$k_1=\dfrac{\pi}{3a}, \qquad k_2=\dfrac{2\pi}{3a}.$$
+So our normal frequencies must be
+$$\omega_1=\sqrt{\dfrac{\kappa}{m}}, \qquad \omega_2=\sqrt{\dfrac{3\kappa}{m}}.$$
+Thus our normal mode solutions are
+\begin{align*}
+    q_1(t) &= \dfrac{\sqrt{3}}{2}[A_1 \cos(\omega_1 t) + A_2 \cos(\omega_2 t) ], \\
+    q_2(t) &= \dfrac{\sqrt{3}}{2}[A_1 \cos(\omega_1 t) - A_2 \cos(\omega_2 t) ]
+\end{align*}
+where $A_1,A_2$ are constants.
+
+\textbf{Three oscillators:}
+Similarly we obtain our wave numbers and frequencies from the following
+$$k_l = \dfrac{l\pi}{4a}, \qquad \omega_l = 2\sqrt{\dfrac{\kappa}{m}}\sin\left(\dfrac{l\pi}{8}\right). $$
+Giving us
+\begin{align*}
+    q_1(t) &= \dfrac{A_1}{\sqrt{2}}\cos(\omega_1 t) + A_2 \cos(\omega_2 t) + \dfrac{A_3}{\sqrt{2}}\cos(\omega_3 t), \\
+    q_2(t) &= A_1\cos(\omega_1 t) - A_3\cos(\omega_3 t), \\
+    q_3(t) &= \dfrac{A_1}{\sqrt{2}}\cos(\omega_1 t) - A_2 \cos(\omega_2 t) + \dfrac{A_3}{\sqrt{2}}\cos(\omega_3 t).
+\end{align*}
+It should be noted that there is a symmetry showing itself in these equations. For a system of N masses, the l-th mode has components
+$$Q_{j}^{(l)} = \sin\left(\dfrac{jl\pi}{N+1}\right).$$
+Consider the reflection about the midpoint, so that $j$ is mapped to $N + 1 - j$. We get,
+$$Q_{N+1-j}^{(l)} = (-1)^{l+1}Q_{j}^{(l)}.$$
+Where odd modes have symmetry and even modes have antisymmetry. 
+
+\section{Matrix Formulation and the Eigenvalue Problem}
+
+For a system of $N$ particles where $N \geq 2$, we may write
+$$\mathbf{q} = \begin{bmatrix}
+    q_1\\
+    \vdots \\
+    q_N
+\end{bmatrix}. $$
+Using this and (2), we may write our equations of motion as
+\begin{equation}
+    \mathbf{\ddot{q}} + M\mathbf{q} = 0
+\end{equation}
+where M is defined by
+$$M=\dfrac{\kappa}{m}
+\begin{bmatrix}
+2 & -1 & 0 & \cdots & 0\\
+-1 & 2 & -1 & \ddots & \vdots\\
+0 & -1 & 2 & \ddots & 0\\
+\vdots & \ddots & \ddots & \ddots & -1\\
+0 & \cdots & 0 & -1 & 2
+\end{bmatrix}.$$
+Note that $M = M^T$. Consider a solution of the form $\bm q(t)=\bm a\cos(\Omega t)$ where $\Omega$ is our normal frequency. Substitution into (3) yields
+$$M\bm a = \Omega^2 \bm a.$$
+
+The matrix formulation therefore provides an alternative way of determining the normal modes and frequencies of the finite chain. M is a real symmetric matrix, its 
+eigenvalues and eigenvectors are orthogonal. We also observe that for any non-zero vector, $\bm x$,
+$$\bm x^TM\bm x = \dfrac{\kappa}{m}\left[x_1^2+\sum_{j=1}^{N-1}(x_{j+1}-x_{j})^2+x_N^2\right] > 0$$
+which ensures all its eigenvalues are positive so $\Omega > 0$. The spectral theorem guarentees that the eigenvectors of $M$ form an orthogonal basis. Thus, any chain of linear 
+oscillators can be expressed as a linear combination of its normal modes. 
+
+\section{Beyond the Harmonic Approximation: The Toda Lattice}
+
+The Toda lattice is described by the Hamiltonian of N particles 
+$$H=\sum_{j = 1}^{N}\frac{p_j(t)^2}{2m}+\sum_{j=1}^{N-1}\phi(q_{j+1}-q_j).$$
+Let $r = q_{j+1} - q_j$, the Toda lattice potential is then
+$$\phi(r) = \dfrac{a}{b}e^{-br}+ar \qquad (ab > 0).$$%pg 16 toda book
+Taking a closer look at this potential by expanding our exponential,
+$$\phi(r) = c + \dfrac{ab}{2}r^2 - \dfrac{ab^2}{6}r^3 + \dots$$
+where $c$ is some constant.
+We can take an appropiate small motion and have that
+$$\phi(r) \approx \dfrac{ab}{2}r^2 + c.$$
+Comparing this to our potential from Hooke's law we can write $k = ab$ and recover our initial system from this nonlinear case. An astounding result from a nonlinear system. 
+Toda in his book stated that "[the toda lattice] \dots was found after looking for a system rigorous periodic solution which had been expected from numerical works by Ford"\cite[pg.10]{toda1989nonlinear}.
+Their distinction lies in that the harmonic chain admits a decomposition into independent normal modes through the principle of superposition, whereas the exponential interaction potential of the Toda lattice introduces nonlinear dynamics for which this decomposition no longer applies.
+Nevertheless, the Toda lattice possesses the remarkable property of integrability, meaning that it admits a sufficient number of independent conserved quantities to allow its dynamics to be determined exactly. 
+To verify this claim we use the Lax equation
+$$\dot{L} = [L,M].$$
+Where we achieve the form of $L$ and $M$ by noting the equations of motion,
+\begin{align*}
+    \dot{q}_j &= \dfrac{\partial H}{\partial p_j} = p_j\\
+    \dot{p}_j &= - \dfrac{\partial H}{\partial q_j} =  e^{-(q_{n+1}-q_{n})} - e^{-(q_n-q_{n-1})}
+\end{align*}
+in units where $a=b=m=1$,
+$$L = \begin{bmatrix}
+    p_1 & e^{\frac{(q_2-q_1)}{2}} & & & \\
+    e^{\frac{(q_2-q_1)}{2}} & p_2 & e^{\frac{(q_3-q_2)}{2}} & & \\
+    & e^{\frac{(q_3-q_2)}{2}} & p_3 & \ddots & \\
+    & & \ddots & \ddots & e^{\frac{(q_N)-q_{N-1}}{2}} \\
+    & & & e^{\frac{(q_N-q_{N-1})}{2}} & p_N
+\end{bmatrix},$$
+$$M = -\dfrac{1}{2}\begin{bmatrix}
+    0 & e^{\frac{(q_1-q_2)}{2}} & & & \\
+    -e^{\frac{(q_1-q_2)}{2}} & 0 & e^{\frac{(q_2-q_3)}{2}} & & \\
+    & -e^{\frac{(q_2-q_3)}{2}} & 0 & \ddots & \\
+    & & \ddots & \ddots & e^{\frac{(q_{N-1}-q_N)}{2}} \\
+    & & & -e^{\frac{(q_{N-1}-q_N)}{2}} & 0
+\end{bmatrix}.$$
+The conserved quantities are then,
+\begin{equation}
+    Q_j = \dfrac{1}{j}\tr(L^j).
+\end{equation}
+We check this by differentiating (4) with respect to time
+$$\dot{Q}_j = \tr(L^{j-1}\dot{L}) = \tr(L^j M)- tr(L^{j-1} M L) = 0$$
+as required.
+The Toda lattice is an important example of an integrable nonlinear system \cite{teschl2001toda}.
+For a more detailed treatment of its mathematical structure, see \cite{teschlTodaLattice,toda1989nonlinear}.
+
+
+\section{Conclusion}
+In this paper, we have examined the dynamics of coupled oscillators, beginning with the infinite chain, subsequently considering a finite system with fixed endpoints, and finally the Toda lattice. 
+The infinite-chain formulation introduced the dispersion relation and demonstrated how the frequency of oscillation depends on the spatial structure of a normal mode. 
+By imposing fixed boundary conditions, we obtained a discrete collection of admissible wave numbers, normal modes and corresponding frequencies.
+The matrix formulation provided an alternative perspective on these results, showing that the squared normal frequencies are precisely the eigenvalues of a real symmetric matrix, with the associated eigenvectors describing the normal modes. 
+In particular, the spectral theorem guarantees that these eigenvectors form an orthogonal basis, allowing arbitrary motions of the finite chain to be decomposed into independent oscillations.
+We then considered the Toda lattice as a nonlinear generalisation of the infinite chain. Through an expansion of its exponential interaction potential, we recovered the quadratic potential of the infinite chain, establishing a direct connection between the two systems. 
+Despite the loss of linear superposition, the Toda lattice possesses the remarkable property of integrability, which we illustrated through its Lax representation and associated conserved quantities.
+Thus, while the infinite chain provides a particularly tractable framework for understanding coupled oscillatory motion, the Toda lattice demonstrates that considerably richer nonlinear dynamics can arise from a relatively simple modification of the interaction potential.
+
+\section{AI Disclosure}
+Generative AI was used in the creation of the figures solely.
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%Summarise the relationship between the infinite and finite harmonic chains, the role of normal modes and the eigenvalue formulation.Conclude by discussing how the Toda lattice extends the harmonic model and illustrates the richer dynamics that emerge when nonlinear interactions are introduced.

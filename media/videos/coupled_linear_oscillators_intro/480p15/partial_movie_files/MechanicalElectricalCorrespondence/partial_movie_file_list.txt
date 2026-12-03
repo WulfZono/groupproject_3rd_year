@@ -1,8 +1,8 @@
 # This file is used internally by FFMPEG.
-file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2589197189_1533588137_223132457.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2589197189_1063380860_223132457.mp4'
 file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_2987323468_3797124266.mp4'
 file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_1921133556_2181073967.mp4'
 file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_1519340228_2329936865.mp4'
 file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_891910075_3643090745.mp4'
-file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_4156540994_1833275914.mp4'
-file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_2704686740_1785462759.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_764520884_1833275914.mp4'
+file 'file:C:/Users/josea/Documents/@work/groupproject_3rd_year/media/videos/coupled_linear_oscillators_intro/480p15/partial_movie_files/MechanicalElectricalCorrespondence/2876060872_2704686740_3261239855.mp4'

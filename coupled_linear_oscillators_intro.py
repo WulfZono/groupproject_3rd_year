@@ -1,6 +1,8 @@
 from manim import *
 import numpy as np
 
+import practical_examples as practical
+
 
 class FirstSlide(Scene):
     #first slide
@@ -111,6 +113,26 @@ class FirstSlide(Scene):
         self.wait(1.5)
 
 
+class PresentationOutline(Scene):
+    """Show the sections in the same order as the full presentation."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("Presentation outline")
+        rows = VGroup()
+        for index, (label, _) in enumerate(PRESENTATION_SECTIONS, start=1):
+            number = Text(f"{index:02d}", font="Segoe UI", weight=SEMIBOLD,
+                          font_size=24, color="#56D6C9")
+            topic = Text(label, font="Segoe UI", font_size=30, color="#F3F6FF")
+            rows.add(VGroup(number, topic).arrange(RIGHT, buff=0.35))
+        rows.arrange(DOWN, aligned_edge=LEFT, buff=0.28).move_to(DOWN * 0.08)
+
+        self.play(FadeIn(title), Create(accent), run_time=0.7)
+        self.play(LaggedStart(*(FadeIn(row, shift=RIGHT * 0.12) for row in rows),
+                              lag_ratio=0.18), run_time=1.4)
+        self.wait(3.0)
+
+
 class InfiniteOscillatorChain(Scene):
     #infinite oscillator scene
 
@@ -139,7 +161,8 @@ class InfiniteOscillatorChain(Scene):
         count = 7
         spacing = 1.34
         y = 1.42
-        half_w = 0.35
+        mass_width = 0.72
+        half_w = mass_width / 2
 
         def mass_x(i):
             base = (i - (count - 1) / 2) * spacing
@@ -147,7 +170,7 @@ class InfiniteOscillatorChain(Scene):
 
         masses = VGroup(*[
             always_redraw(lambda i=i: RoundedRectangle(
-                width=0.72, height=0.62, corner_radius=0.1,
+                width=mass_width, height=0.62, corner_radius=0.1,
                 stroke_color="#69A9FF", stroke_width=2,
                 fill_color="#19345A", fill_opacity=1,
             ).move_to([mass_x(i), y, 0]))
@@ -158,24 +181,21 @@ class InfiniteOscillatorChain(Scene):
                 [mass_x(i) + half_w, y, 0],
                 [mass_x(i + 1) - half_w, y, 0],
             ).set_stroke("#56D6C9", width=2.4))
-            for i in range(count - 1)
+            # The end springs connect to the next masses beyond the shown chain.
+            for i in range(-1, count)
         ])
-        left_tail = self.spring_between([-5.15, y, 0], [mass_x(0) - half_w, y, 0])
-        right_tail = self.spring_between([mass_x(count - 1) + half_w, y, 0], [5.15, y, 0])
-        left_tail.set_stroke("#56D6C9", width=2.4)
-        right_tail.set_stroke("#56D6C9", width=2.4)
-        continuation = VGroup(
-            *[Dot([-5.43 + i * 0.14, y, 0], radius=0.035, color="#AAB6CA") for i in range(3)],
-            *[Dot([5.15 + i * 0.14, y, 0], radius=0.035, color="#AAB6CA") for i in range(3)],
-        )
-        chain = VGroup(springs, left_tail, right_tail, masses, continuation)
+        continuation = always_redraw(lambda: VGroup(*[
+            Dot([mass_x(neighbour) - direction * half_w + direction * j * 0.14, y, 0],
+                radius=0.035, color="#AAB6CA")
+            for neighbour, direction in [(-1, -1), (count, 1)]
+            for j in range(1, 4)
+        ]))
         mass_labels = VGroup(*[
             always_redraw(lambda i=i: MathTex("m", color="#DCE9FF", font_size=24)
                           .move_to(masses[i].get_center()))
             for i in range(count)
         ])
-        chain.add(mass_labels)
-        self.play(Create(springs), Create(left_tail), Create(right_tail),
+        self.play(Create(springs),
                   FadeIn(masses), FadeIn(mass_labels), FadeIn(continuation), run_time=1.1)
         self.play(phase.animate.set_value(4 * PI), run_time=2.1, rate_func=linear)
         self.wait(0.35)
@@ -229,6 +249,31 @@ class InfiniteOscillatorChain(Scene):
         plane_wave[2].set_color("#FFB86B")
         self.play(Write(plane_wave), run_time=1.0)
         self.wait(1.7)
+
+
+# Manim discovers scene classes defined in the file passed to its CLI.
+class PracticalExamplesOverview(practical.PracticalExamplesOverview):
+    pass
+
+
+class MolecularVibrations(practical.MolecularVibrations):
+    pass
+
+
+class CO2NormalModes(practical.CO2NormalModes):
+    pass
+
+
+class InfraredAbsorption(practical.InfraredAbsorption):
+    pass
+
+
+class MethaneNormalModes(practical.MethaneNormalModes):
+    pass
+
+
+class MethaneGasDetection(practical.MethaneGasDetection):
+    show_thank_you = False
 
 
 class MechanicalElectricalCorrespondence(Scene):
@@ -474,3 +519,538 @@ class CoupledRLCChain(Scene):
         self.play(FadeIn(equation_label), Write(equation), run_time=1.1)
         self.play(FadeIn(explanation, shift=UP * 0.1), run_time=0.5)
         self.wait(1.7)
+
+
+def section_title(label):
+    title = Text(label, font="Segoe UI", weight=SEMIBOLD, font_size=39, color="#F3F6FF")
+    title.to_edge(UP, buff=0.35)
+    accent = Line(LEFT * 0.18, RIGHT * 0.18, color="#56D6C9", stroke_width=4)
+    accent.next_to(title, DOWN, buff=0.16)
+    return VGroup(title, accent)
+
+
+class TodaLatticePotential(Scene):
+    """Introduce the Toda interaction and recover the harmonic chain."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("The Toda lattice")
+        hamiltonian = MathTex(
+            r"H=",
+            r"\sum_{j=1}^{N}\frac{p_j^2}{2m}",
+            r"+",
+            r"\sum_{j=1}^{N-1}\phi(q_{j+1}-q_j)",
+            font_size=37, color="#F3F6FF",
+        ).move_to(UP * 2.32)
+        hamiltonian[1].set_color("#69A9FF")
+        hamiltonian[3].set_color("#56D6C9")
+
+        axes = Axes(
+            x_range=[-2, 2, 1], y_range=[0, 4.5, 1],
+            x_length=5.0, y_length=3.25, tips=False,
+            axis_config={"color": "#8290A8", "stroke_width": 2},
+        ).move_to([-3.55, -0.48, 0])
+        x_label = MathTex("r", font_size=26, color="#AAB6CC")
+        x_label.next_to(axes.x_axis.get_right(), RIGHT, buff=0.12)
+        y_label = MathTex(r"\phi(r)-c", font_size=26, color="#AAB6CC")
+        y_label.next_to(axes.y_axis.get_top(), UP, buff=0.14)
+        graph_note = MathTex(
+            r"\text{Shown for }a=b=1", font_size=22, color="#AAB6CC",
+        ).next_to(axes, DOWN, buff=0.3)
+        toda_curve = axes.plot(
+            lambda r: np.exp(-r) - 1 + r, x_range=[-2, 2],
+            color="#56D6C9", stroke_width=4,
+        )
+        harmonic_curve = DashedVMobject(
+            axes.plot(lambda r: r**2 / 2, x_range=[-2, 2], color="#FFB86B",
+                      stroke_width=3),
+            num_dashes=28,
+        )
+
+        separation = MathTex(
+            r"r=q_{j+1}-q_j", font_size=29, color="#AAB6CC",
+        )
+        potential = MathTex(
+            r"\phi(r)=\frac{a}{b}e^{-br}+ar,\qquad ab>0",
+            font_size=33, color="#56D6C9",
+        )
+        expansion = MathTex(
+            r"\phi(r)=c+\frac{ab}{2}r^2-\frac{ab^2}{6}r^3+\cdots",
+            font_size=31, color="#F3F6FF",
+        )
+        approximation = MathTex(
+            r"\phi(r)\approx c+\frac{1}{2}kr^2,\qquad k=ab",
+            font_size=31, color="#FFB86B",
+        )
+        small_motion = MathTex(
+            r"c=\frac{a}{b},\qquad |br|\ll 1", font_size=27, color="#AAB6CC",
+        )
+        formulas = VGroup(separation, potential, expansion, approximation, small_motion)
+        formulas.arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to([3.05, -0.48, 0])
+        takeaway = Text(
+            "Small displacements recover Hooke's law. The nonlinear terms break superposition.",
+            font="Segoe UI", font_size=21, color="#F3F6FF",
+        ).to_edge(DOWN, buff=0.4)
+
+        self.play(FadeIn(title), Create(accent), run_time=0.8)
+        self.play(Write(hamiltonian), run_time=1.5)
+        self.wait(0.7)
+        self.play(FadeIn(separation), Write(potential), run_time=1.2)
+        self.play(Create(axes), FadeIn(x_label, y_label, graph_note), run_time=0.8)
+        self.play(Create(toda_curve), run_time=1.0)
+        self.play(Write(expansion), run_time=1.4)
+        self.wait(0.8)
+        self.play(Write(approximation), FadeIn(small_motion), Create(harmonic_curve),
+                  run_time=1.3)
+        self.play(FadeIn(takeaway), run_time=0.6)
+        self.wait(2.5)
+
+
+class TodaLatticeEquations(Scene):
+    """Show where the two exponential forces and the end terms come from."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("Toda lattice equations of motion")
+        positions = [np.array([x, 1.30, 0]) for x in [-2.8, 0, 2.8]]
+        particles = VGroup(*[
+            Dot(position, radius=0.16, color="#F3F6FF") for position in positions
+        ])
+        position_labels = VGroup(*[
+            MathTex(label, font_size=27, color="#F3F6FF").next_to(dot, UP, buff=0.16)
+            for label, dot in zip((r"q_{j-1}", r"q_j", r"q_{j+1}"), particles)
+        ])
+        left_bond = Line(particles[0].get_right(), particles[1].get_left(),
+                         color="#69A9FF", stroke_width=4)
+        right_bond = Line(particles[1].get_right(), particles[2].get_left(),
+                          color="#FFB86B", stroke_width=4)
+        bond_labels = VGroup(
+            MathTex(r"r_{j-1}=q_j-q_{j-1}", font_size=25, color="#69A9FF")
+            .next_to(left_bond, DOWN, buff=0.17),
+            MathTex(r"r_j=q_{j+1}-q_j", font_size=25, color="#FFB86B")
+            .next_to(right_bond, DOWN, buff=0.17),
+        )
+        units = MathTex(
+            r"a=b=m=1,\qquad 2\le j\le N-1", font_size=27, color="#AAB6CC",
+        ).move_to(UP * 2.40)
+        position_eq = MathTex(
+            r"\dot q_j=\frac{\partial H}{\partial p_j}=p_j",
+            font_size=34, color="#F3F6FF",
+        ).move_to(DOWN * 0.12)
+        momentum_eq = MathTex(
+            r"\dot p_j=-\frac{\partial H}{\partial q_j}=",
+            r"\phi'(r_j)", r"-", r"\phi'(r_{j-1})",
+            font_size=34, color="#F3F6FF",
+        ).move_to(DOWN * 0.93)
+        force_eq = MathTex(
+            r"\dot p_j=", r"e^{-r_{j-1}}", r"-", r"e^{-r_j}",
+            font_size=37, color="#F3F6FF",
+        ).move_to(DOWN * 1.80)
+        momentum_eq[1].set_color("#FFB86B")
+        momentum_eq[3].set_color("#69A9FF")
+        force_eq[1].set_color("#69A9FF")
+        force_eq[3].set_color("#FFB86B")
+        force_note = MathTex(
+            r"\phi'(r)=1-e^{-r}", font_size=28, color="#AAB6CC",
+        ).move_to(DOWN * 2.65)
+
+        boundary_heading = Text(
+            "The linear term becomes an endpoint term",
+            font="Segoe UI", font_size=28, color="#F3F6FF",
+        ).move_to(UP * 0.02)
+        telescoping = MathTex(
+            r"\sum_{j=1}^{N-1}r_j=q_N-q_1", font_size=39, color="#FFB86B",
+        ).move_to(DOWN * 0.83)
+        open_hamiltonian = MathTex(
+            r"H_{\mathrm{open}}=H-(q_N-q_1)"
+            r"=\sum_{j=1}^{N}\frac{p_j^2}{2}+\sum_{j=1}^{N-1}e^{-r_j}",
+            font_size=36, color="#56D6C9",
+        ).move_to(DOWN * 1.84)
+        boundary_note = Text(
+            "Removing this term changes the endpoint forces only.",
+            font="Segoe UI", font_size=23, color="#AAB6CC",
+        ).move_to(DOWN * 2.77)
+
+        self.play(FadeIn(title), Create(accent), FadeIn(units), run_time=0.8)
+        self.play(Create(left_bond), Create(right_bond), FadeIn(particles, position_labels),
+                  run_time=0.8)
+        self.play(FadeIn(bond_labels), Write(position_eq), run_time=1.0)
+        self.play(Write(momentum_eq), FadeIn(force_note), run_time=1.2)
+        self.play(Write(force_eq), run_time=0.9)
+        self.wait(2.1)
+        self.play(FadeOut(position_eq, momentum_eq, force_eq, force_note), run_time=0.4)
+        self.play(FadeIn(boundary_heading), Write(telescoping), run_time=1.0)
+        self.play(Write(open_hamiltonian), run_time=1.5)
+        self.play(FadeIn(boundary_note), run_time=0.5)
+        self.wait(2.5)
+
+        self.play(FadeOut(particles, position_labels, left_bond, right_bond, bond_labels,
+                          units, boundary_heading, telescoping, open_hamiltonian, boundary_note),
+                  run_time=0.5)
+        self.show_soliton_collision()
+
+    def show_soliton_collision(self):
+        heading = Text("Two solitons on an infinite Toda chain", font="Segoe UI",
+                       font_size=28, color="#F3F6FF").move_to(UP * 2.45)
+        axes = Axes(
+            x_range=[-17, 17, 4], y_range=[0, 1.35, 0.3],
+            x_length=10.6, y_length=2.75, tips=False,
+            axis_config={"color": "#526078", "stroke_width": 2},
+        ).move_to(UP * 0.18)
+        x_label = MathTex(r"\text{Bond index }j", font_size=25, color="#AAB6CC")
+        x_label.next_to(axes.x_axis, DOWN, buff=0.17)
+        force_label = MathTex(
+            r"\text{Excess bond force}\quad e^{-r_j}-1",
+            font_size=25, color="#AAB6CC",
+        ).next_to(axes.y_axis, UP, buff=0.12)
+
+        # The exact two-soliton tau function is a 2 x 2 determinant.
+        # Opposite signs of z select right- and left-moving pulses.
+        k_right, k_left = 0.80, 0.53
+        z_right, z_left = np.exp(-k_right), -np.exp(-k_left)
+        log_interaction = 2 * np.log((z_right - z_left) / (1 - z_right * z_left))
+        samples = np.linspace(-17, 17, 171)
+        time = ValueTracker(-11)
+
+        def log_tau(j, t):
+            right = -2 * k_right * j + 2 * np.sinh(k_right) * t - log_interaction / 2
+            left = -2 * k_left * j - 2 * np.sinh(k_left) * t - log_interaction / 2
+            return np.logaddexp(np.logaddexp(0, right),
+                                np.logaddexp(left, right + left + log_interaction))
+
+        curve = VMobject().set_stroke("#56D6C9", width=3.4)
+        sites = VGroup(*[Dot(radius=0.031, color="#A5EBE4") for _ in samples[::5]])
+
+        def update_profile(profile):
+            t = time.get_value()
+            force = np.expm1(log_tau(samples + 1, t) + log_tau(samples - 1, t)
+                             - 2 * log_tau(samples, t))
+            points = axes.c2p(samples, force).T
+            line, markers = profile
+            line.set_points_as_corners(points)
+            for marker, point in zip(markers, points[::5]):
+                marker.move_to(point)
+
+        profile = VGroup(curve, sites)
+        update_profile(profile)
+        approach, collision, separate = [
+            Text(label, font="Segoe UI", font_size=23, color="#FFB86B").move_to(DOWN * 2.04)
+            for label in ("Approaching", "Interacting", "Continuing in opposite directions")
+        ]
+        takeaway = Text(
+            "The pulses recover their shape and speed, with a shift in position.",
+            font="Segoe UI", font_size=22, color="#AAB6CC",
+        ).to_edge(DOWN, buff=0.43)
+
+        self.play(FadeIn(heading, force_label, x_label), Create(axes),
+                  FadeIn(profile, approach), run_time=0.8)
+        profile.add_updater(update_profile)
+        self.play(time.animate.set_value(-2), rate_func=linear, run_time=2.1)
+        self.play(ReplacementTransform(approach, collision), run_time=0.25)
+        self.play(time.animate.set_value(2), rate_func=linear, run_time=1.6)
+        self.play(ReplacementTransform(collision, separate), run_time=0.25)
+        self.play(time.animate.set_value(11), FadeIn(takeaway), rate_func=linear, run_time=2.1)
+        profile.clear_updaters()
+        self.wait(1.7)
+
+
+class TodaLatticeLaxPair(Scene):
+    """Connect the finite open Toda chain to its conserved traces."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("The Lax pair and conserved quantities")
+        variables = MathTex(
+            r"s_j=e^{-r_j/2}\quad(1\le j<N),\qquad s_0=s_N=0",
+            font_size=30, color="#AAB6CC",
+        ).move_to(UP * 2.50)
+        lax_matrix = MathTex(
+            r"L=\begin{bmatrix}"
+            r"p_1&s_1&0&\cdots&0\\"
+            r"s_1&p_2&s_2&\ddots&\vdots\\"
+            r"0&s_2&\ddots&\ddots&0\\"
+            r"\vdots&\ddots&\ddots&p_{N-1}&s_{N-1}\\"
+            r"0&\cdots&0&s_{N-1}&p_N"
+            r"\end{bmatrix}",
+            font_size=27, color="#69A9FF",
+        ).move_to([-3.40, 0.96, 0])
+        generator_matrix = MathTex(
+            r"M=\frac12\begin{bmatrix}"
+            r"0&s_1&0&\cdots&0\\"
+            r"-s_1&0&s_2&\ddots&\vdots\\"
+            r"0&-s_2&\ddots&\ddots&0\\"
+            r"\vdots&\ddots&\ddots&0&s_{N-1}\\"
+            r"0&\cdots&0&-s_{N-1}&0"
+            r"\end{bmatrix}",
+            font_size=27, color="#FFB86B",
+        ).move_to([3.40, 0.96, 0])
+        lax_eq = MathTex(
+            r"\dot L=[L,M]=LM-ML", font_size=38, color="#56D6C9",
+        ).move_to(DOWN * 0.77)
+        entries = MathTex(
+            r"\dot p_j=s_{j-1}^2-s_j^2,\qquad"
+            r"\dot s_j=\tfrac12s_j(p_j-p_{j+1})",
+            font_size=31, color="#F3F6FF",
+        ).move_to(DOWN * 1.67)
+        entries_label = Text(
+            "The diagonal and neighbouring entries give the open chain equations.",
+            font="Segoe UI", font_size=22, color="#AAB6CC",
+        ).move_to(DOWN * 2.40)
+
+        invariant = MathTex(
+            r"Q_j=\frac{1}{j}\operatorname{tr}(L^j),\qquad j=1,\ldots,N",
+            font_size=39, color="#69A9FF",
+        ).move_to(UP * 1.50)
+        trace_derivative = MathTex(
+            r"\dot Q_j=\operatorname{tr}(L^{j-1}\dot L)",
+            font_size=36, color="#F3F6FF",
+        ).move_to(UP * 0.54)
+        trace_cancellation = MathTex(
+            r"=\operatorname{tr}(L^jM)-\operatorname{tr}(L^{j-1}ML)=0",
+            font_size=36, color="#F3F6FF",
+        ).next_to(trace_derivative, DOWN, buff=0.28)
+        trace_note = Text(
+            "Cycling the factors inside the trace makes the two terms equal.",
+            font="Segoe UI", font_size=22, color="#AAB6CC",
+        ).next_to(trace_cancellation, DOWN, buff=0.28)
+        energy = MathTex(
+            r"Q_2=\tfrac12\operatorname{tr}(L^2)=H_{\mathrm{open}}",
+            font_size=36, color="#FFB86B",
+        ).move_to(DOWN * 1.72)
+        conclusion = VGroup(
+            Text("The eigenvalues of L stay fixed as the particles move.",
+                 font="Segoe UI", font_size=24, color="#56D6C9"),
+            Text("These conserved quantities are central to Toda integrability.",
+                 font="Segoe UI", font_size=21, color="#AAB6CC"),
+        ).arrange(DOWN, buff=0.15).to_edge(DOWN, buff=0.48)
+
+        self.play(FadeIn(title), Create(accent), FadeIn(variables), run_time=0.8)
+        self.play(Write(lax_matrix), Write(generator_matrix), run_time=1.5)
+        self.play(Write(lax_eq), run_time=0.9)
+        self.play(Write(entries), FadeIn(entries_label), run_time=1.3)
+        self.wait(2.2)
+        self.play(FadeOut(variables, lax_matrix, generator_matrix, entries, entries_label),
+                  lax_eq.animate.move_to(UP * 2.42), run_time=0.7)
+        self.play(Write(invariant), run_time=1.0)
+        self.play(Write(trace_derivative), run_time=0.9)
+        self.play(Write(trace_cancellation), FadeIn(trace_note), run_time=1.3)
+        self.wait(0.9)
+        self.play(Write(energy), FadeIn(conclusion), run_time=1.3)
+        self.wait(2.8)
+
+
+class PhaseSpaceAndInvariantTori(Scene):
+    """Build an invariant torus from the phase circles of two normal modes."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("Phase space and invariant tori")
+        energy = MathTex(
+            r"H=E_1+E_2,\qquad E_i=\frac12(P_i^2+\omega_i^2Q_i^2)>0",
+            font_size=35, color="#F3F6FF",
+        ).move_to(UP * 2.49)
+        time = ValueTracker(0)
+        diagrams = VGroup()
+        labels = VGroup()
+        markers = VGroup()
+        for index, (x, radius, rate, color) in enumerate(
+            [(-2.70, 0.94, 1, "#69A9FF"), (2.70, 1.10, np.sqrt(2), "#FFB86B")],
+            start=1,
+        ):
+            center = np.array([x, 0.05, 0])
+            horizontal = Line(center + LEFT * 1.43, center + RIGHT * 1.43,
+                              color="#526078", stroke_width=2)
+            vertical = Line(center + DOWN * 1.35, center + UP * 1.35,
+                            color="#526078", stroke_width=2)
+            circle = Circle(radius=radius, color=color, stroke_width=3).move_to(center)
+            x_label = MathTex(rf"\omega_{index}Q_{index}", font_size=23, color="#AAB6CC")
+            x_label.next_to(horizontal.get_end(), RIGHT, buff=0.10)
+            y_label = MathTex(rf"P_{index}", font_size=23, color="#AAB6CC")
+            y_label.next_to(vertical.get_end(), UP, buff=0.10)
+            mode_label = Text(f"Normal mode {index}", font="Segoe UI", font_size=24,
+                              color=color).move_to([x, -1.76, 0])
+            marker = Dot(center + RIGHT * radius, radius=0.085, color=color)
+            marker.add_updater(
+                lambda dot, origin=center, r=radius, omega=rate: dot.move_to(
+                    origin + r * np.array([
+                        np.cos(omega * time.get_value()),
+                        -np.sin(omega * time.get_value()),
+                        0,
+                    ])
+                )
+            )
+            diagrams.add(VGroup(horizontal, vertical, circle))
+            labels.add(VGroup(x_label, y_label, mode_label))
+            markers.add(marker)
+        phase_note = Text(
+            "Each mode has a fixed energy and moves around its own phase circle.",
+            font="Segoe UI", font_size=24, color="#AAB6CC",
+        ).to_edge(DOWN, buff=0.54)
+
+        torus_center = np.array([-3.18, 0.15, 0])
+
+        def torus_point(theta_1, theta_2):
+            # Project the usual 3D picture of the two phase angles into the frame.
+            radius = 1.47 + 0.54 * np.cos(theta_2)
+            tilt = 0.54
+            return torus_center + np.array([
+                radius * np.cos(theta_1),
+                tilt * radius * np.sin(theta_1)
+                + np.sqrt(1 - tilt**2) * 0.54 * np.sin(theta_2),
+                0,
+            ])
+
+        mesh = VGroup()
+        angles = np.linspace(0, TAU, 10, endpoint=False)
+        for angle in angles:
+            mesh.add(
+                ParametricFunction(lambda u, v=angle: torus_point(u, v),
+                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
+                ParametricFunction(lambda v, u=angle: torus_point(u, v),
+                                   t_range=[0, TAU, 0.08], color="#47556B", stroke_width=1.1),
+            )
+        track = ParametricFunction(
+            lambda t: torus_point(t, np.sqrt(2) * t),
+            t_range=[0, 3 * TAU, 0.045], color="#56D6C9", stroke_width=2.8,
+        )
+        particle = Dot(track.get_start(), radius=0.085, color="#FFB86B").set_z_index(1)
+        sketch_label = Text(
+            "Projection of the two phase angles", font="Segoe UI",
+            font_size=21, color="#AAB6CC",
+        ).next_to(mesh, DOWN, buff=0.32)
+        torus = MathTex(
+            r"S^1\times S^1\cong \mathbb{T}^2", font_size=43, color="#56D6C9",
+        )
+        conserved = MathTex(
+            r"I_i=\frac{E_i}{\omega_i},\qquad \dot I_i=0",
+            font_size=35, color="#F3F6FF",
+        )
+        angles_eq = MathTex(
+            r"\theta_i(t)=\theta_i(0)+\omega_i t",
+            font_size=35, color="#F3F6FF",
+        )
+        example = MathTex(
+            r"\text{Shown: }\ \omega_2/\omega_1=\sqrt{2}",
+            font_size=28, color="#AAB6CC",
+        )
+        formulas = VGroup(torus, conserved, angles_eq, example)
+        formulas.arrange(DOWN, buff=0.30).move_to([2.39, 0.12, 0])
+        torus_note = Text(
+            "A rational frequency ratio gives a closed orbit. An irrational ratio gives dense winding.",
+            font="Segoe UI", font_size=22, color="#AAB6CC",
+        ).to_edge(DOWN, buff=0.54)
+
+        self.play(FadeIn(title), Create(accent), Write(energy), run_time=1.0)
+        self.play(Create(diagrams), FadeIn(labels, markers), run_time=0.85)
+        self.play(time.animate.set_value(TAU), FadeIn(phase_note),
+                  rate_func=linear, run_time=2.6)
+        self.wait(0.65)
+        for marker in markers:
+            marker.clear_updaters()
+        self.play(FadeOut(energy, diagrams, labels, markers, phase_note), run_time=0.55)
+        self.play(FadeIn(mesh, sketch_label), Write(torus), run_time=0.95)
+        self.play(Write(conserved), Write(angles_eq), FadeIn(example), run_time=1.1)
+        self.add(particle)
+        self.play(Create(track), MoveAlongPath(particle, track), rate_func=linear, run_time=3.5)
+        self.play(FadeIn(torus_note), run_time=0.6)
+        self.wait(2.0)
+
+
+class PresentationConclusion(Scene):
+    """Return to the links between the main topics and the practical example."""
+
+    def construct(self):
+        self.camera.background_color = "#080808"
+        title, accent = section_title("Conclusion")
+        points = [
+            ("Practical applications", "Molecular normal modes give characteristic absorption bands."),
+            ("Toda lattice", "The harmonic chain is its small displacement limit."),
+            ("Mechanical similarities", "Springs and RLC circuits share the same oscillator equations."),
+            ("Phase space", "Conserved mode energies confine the motion to invariant tori."),
+        ]
+        summary = VGroup(*[
+            VGroup(
+                Text(topic, font="Segoe UI", weight=SEMIBOLD, font_size=24, color="#56D6C9"),
+                Text(detail, font="Segoe UI", font_size=22, color="#F3F6FF"),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.09)
+            for topic, detail in points
+        ]).arrange(DOWN, aligned_edge=LEFT, buff=0.30).move_to(UP * 0.14)
+        thanks = Text("Thank you!", font="Segoe UI", weight=SEMIBOLD,
+                      font_size=43, color="#F3F6FF")
+
+        self.play(FadeIn(title), Create(accent), run_time=0.8)
+        self.play(LaggedStart(*(FadeIn(row, shift=UP * 0.1) for row in summary),
+                              lag_ratio=0.25), run_time=2.0)
+        self.wait(2.6)
+        self.play(FadeOut(title, accent, summary), FadeIn(thanks), run_time=0.8)
+        self.wait(1.8)
+
+
+def combine_presentation(scene_names, args):
+    import argparse
+    from pathlib import Path
+    import shutil
+    import subprocess
+    from tempfile import TemporaryDirectory
+
+    project = Path(__file__).resolve().parent
+    default_clips = project / "media" / "videos" / Path(__file__).stem / "480p15"
+    parser = argparse.ArgumentParser(description="Join the rendered presentation clips with FFmpeg.")
+    parser.add_argument("--clips", type=Path, default=default_clips,
+                        help="Manim video directory for one render quality")
+    parser.add_argument("--output", type=Path, default=project / "coupled_oscillators_presentation.mp4",
+                        help="Path for the joined MP4")
+    parser.add_argument("--overwrite", action="store_true", help="Replace an existing output")
+    options = parser.parse_args(args)
+
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        parser.error("FFmpeg was not found on PATH.")
+    clips = [options.clips.resolve() / f"{scene}.mp4" for scene in scene_names]
+    missing = [clip.name for clip in clips if not clip.is_file()]
+    if missing:
+        parser.error(f"Missing clips in {options.clips}: {', '.join(missing)}")
+    output = options.output.resolve()
+    if output in clips:
+        parser.error("Choose an output path separate from the source clips.")
+
+    with TemporaryDirectory(prefix="manim-presentation-") as scratch:
+        concat_list = Path(scratch) / "presentation.ffconcat"
+        lines = ["ffconcat version 1.0"]
+        for clip in clips:
+            path = clip.as_posix().replace("'", r"'\''")
+            lines.append(f"file '{path}'")
+        concat_list.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return subprocess.call([
+            ffmpeg, "-hide_banner", "-loglevel", "error",
+            "-y" if options.overwrite else "-n",
+            "-f", "concat", "-safe", "0", "-i", str(concat_list),
+            "-c", "copy", "-movflags", "+faststart", str(output),
+        ])
+
+
+PRESENTATION_SECTIONS = (
+    ("Introduction", (InfiniteOscillatorChain,)),
+    ("Practical examples", (
+        PracticalExamplesOverview, MolecularVibrations, CO2NormalModes,
+        InfraredAbsorption, MethaneNormalModes, MethaneGasDetection,
+    )),
+    ("Mechanical similarities", (
+        MechanicalElectricalCorrespondence, CoupledRLCChain, MatrixEquationsAndNormalModes,
+    )),
+    ("Phase space and invariant tori", (PhaseSpaceAndInvariantTori,)),
+    ("Toda lattice", (TodaLatticePotential, TodaLatticeEquations, TodaLatticeLaxPair)),
+    ("Conclusion", (PresentationConclusion,)),
+)
+
+
+if __name__ == "__main__":
+    import subprocess
+    import sys
+
+    scene_names = [FirstSlide.__name__, PresentationOutline.__name__]
+    scene_names.extend(scene.__name__ for _, scenes in PRESENTATION_SECTIONS for scene in scenes)
+    if sys.argv[1:2] == ["--combine"]:
+        raise SystemExit(combine_presentation(scene_names, sys.argv[2:]))
+    command = [sys.executable, "-B", "-m", "manim", *sys.argv[1:], __file__, *scene_names]
+    raise SystemExit(subprocess.call(command))
